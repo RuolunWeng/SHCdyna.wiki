@@ -158,7 +158,3 @@ SHCdyna is currently not available for Android.
 - [SHCdyna](https://www.lisilog.com/en/shcdyna-en/)  
 - [faust2smartphone](https://github.com/RuolunWeng/faust2smartphone)  
 - [Smart Hand Computer](https://www.lisilog.com/en/shc-2/)
-
-## Contact
-For any questions or technical support, please contact the LiSiLoG development team.
-Developers: Allen Weng & Christophe Lebreton @[LiSiLoG](https://www.lisilog.com/en)
