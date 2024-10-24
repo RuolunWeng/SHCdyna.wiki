@@ -151,10 +151,10 @@ Note :
 ---
 
 ## Plus d'Info
-The SHCdyna application is the continuation of the Open Source project ‘faust2smartphone’. ‘faust2smartphone’ allows generating standalone iOS/Android applications for Smart Hand Computer from the same code used for SHCdyna.
-SHCdyna is currently not available for Android.
+L'application **SHCdyna** est la suite du projet Open Source **‘faust2smartphone’**. **‘faust2smartphone’** permet de générer des applications autonomes iOS/Android pour le **Smart Hand Computer** à partir du même code utilisé pour **SHCdyna**.
+Actuellement, **SHCdyna** n'est pas disponible pour Android.
 
-**Liens Utiles**:   
+**Liens Utiles**:  
 - [SHCdyna](https://www.lisilog.com/en/shcdyna-en/)  
 - [faust2smartphone](https://github.com/RuolunWeng/faust2smartphone)  
 - [Smart Hand Computer](https://www.lisilog.com/en/shc-2/)
