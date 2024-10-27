@@ -37,7 +37,7 @@ In your .dsp file, declare the required [SHCUI] interface via metadata, which wi
 
 - **_Special SHCUI_**:
     - **trigCounter**: A trigger-like button that increments a counter in a loop (from MIN to MAX).
-    - **pad**: Sends 1 when touched and provides the X and Y coordinates of the touch position. X and Y values are mapped to parameters with extensions _x / _y.
+    - **pad**: Sends 1 when touched and provides the X and Y coordinates of the touch position. X and Y values are mapped to parameters with extensions _X / _Y.
     - **setRef**: A "button" type used to initialize angular coordinates via "setRef" (rotation matrix).
 
 - **_SHCUI Cue System_**:
