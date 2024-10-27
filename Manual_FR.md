@@ -37,7 +37,7 @@ Dans votre fichier .dsp, déclarez l'interface [SHCUI] requise via des métadonn
 
 - **_SHCUI Spécial_** :
     - **trigCounter** : Un bouton déclencheur qui incrémente un compteur en boucle (de MIN à MAX).
-    - **pad** : Envoie 1 lorsqu'il est touché et fournit les coordonnées X et Y de la position de contact. Les valeurs X et Y sont mappées aux paramètres avec des extensions _x / _y.
+    - **pad** : Envoie 1 lorsqu'il est touché et fournit les coordonnées X et Y de la position de contact. Les valeurs X et Y sont mappées aux paramètres avec des extensions _X / _Y.
     - **setRef** : Un type "button" utilisé pour initialiser les coordonnées angulaires via "setRef" (matrice de rotation).
 
 - **_Système de Cues SHCUI_** :
