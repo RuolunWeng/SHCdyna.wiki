@@ -79,7 +79,7 @@ In your .dsp file, declare the motion controllers you need as follows:
 ```faust
 //Support for «motion.lib»
   titi = hslider("titi[motion:ixp]",0,0,1,0.01);
-  toto = hslider("toto[motion:totalMotion]",0,0,1,0.01);
+  toto = hslider("toto[motion:totalgyro]",0,0,1,0.01);
   tata = hslider("tata[motion:totalaccel]",0,0,1,0.01);
 ```
 #### "motion.lib" Parameter Configuration
