@@ -81,6 +81,32 @@ Piece 必须属于同一个名称和内容；源文件改过以后，旧 AOT 会
 - 验证失败、启动失败或音频健康检查失败时，Android 应回到匹配的
   Interpreter。回退是保护机制，不是可以绕过验证的提示。
 
+**AOT 全称是 Ahead-Of-Time compilation，即预先编译。**简单说，Interpreter
+是在手机打开 Faust 源码时直接解释运行；AOT 则要在演奏前先把源码编译成适合
+目标 Android 设备的可执行模块。
+
+Android 收到的 `.FaustPiece` 是源码包，不是现成的 AOT。手机可以马上用
+Interpreter 播放它，但当前 Android Wasmtime 运行时只负责加载预编译 `.cwasm`，
+并不包含完整的任意 Faust/Wasm/AOT 编译工具链。把整套工具放进 APK 会增加体积、
+依赖和兼容风险；而且 AOT 必须准确匹配 Piece 源码、资源、CPU 架构和 Wasmtime
+版本，不能在 Piece 修改后误用旧产物。
+
+因此 AOT 要经过下面的流程：
+
+```text
+手机收到 Piece -> Interpreter 立即运行
+-> 手机生成当前 Piece 和设备的 Request
+-> Desktop 用完整工具链编译
+-> Desktop 返回带 manifest、来源和 SHA-256 的 AOT
+-> 手机验证完全匹配后运行
+```
+
+Request 的作用是把“一台设备、一个 Piece、一个源码版本”绑定在一起。源码或
+资源变化后，旧 AOT 会显示为 stale，需要重新 Request、Build + Deploy。任何
+目标、摘要、能力、启动或音频健康检查失败，Android 都拒绝该 AOT，并安全回到
+Interpreter。流程看起来比直接发送复杂，但它保证了构建目标正确、版本一一对应，
+并防止手机运行错误或被替换的可执行内容。iOS 当前只使用 Interpreter。
+
 ## 5. Collection：建立、发送、更新和删除
 
 ### 建立 Collection

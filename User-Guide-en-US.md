@@ -61,6 +61,33 @@ interpreter. Only then should you open **Deploy**, refresh requests, check the
 matching row, and choose **Build + Deploy**. A fresh verified Android AOT is
 shown with `[AOT]`; otherwise the protected interpreter fallback is expected.
 
+**AOT means Ahead-Of-Time compilation:** the executable module is compiled
+before performance rather than while the phone opens the Piece. A
+`.FaustPiece` contains Faust source and resources, so Android can run it
+immediately with Interpreter/MIR. The Android Wasmtime runtime only loads a
+compatible precompiled `.cwasm`; it is not a complete arbitrary on-device
+Faust/Wasm/AOT compiler.
+
+Bundling that complete toolchain would add substantial package, dependency,
+and OS compatibility cost. An AOT module must also match the exact Piece
+source and resources, Android ABI, Wasmtime version, and build settings. The
+request therefore binds one device, one Piece, and one source revision to the
+Desktop build:
+
+```text
+Phone receives Piece -> Interpreter runs immediately
+-> phone exports a Piece/device request
+-> Desktop compiles with the complete trusted toolchain
+-> Desktop returns AOT with manifest, provenance, and SHA-256
+-> Android verifies an exact match before execution
+```
+
+After source or resources change, the old AOT is stale and must be rebuilt.
+Android rejects a target, digest, capability, startup, or audio-health mismatch
+and returns to the matching Interpreter Piece. The extra steps provide correct
+targeting, exact version correspondence, and protection from incorrect or
+replaced executable material. iOS currently remains interpreter-only.
+
 ## 4. Collections
 
 In **Browse Sources**, choose a teaching preset (80, T30, C30, or P20), or use

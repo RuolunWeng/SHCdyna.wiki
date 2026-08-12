@@ -45,6 +45,34 @@ L'Interpreter est le chemin immédiat et le repli protégé. L'AOT est une livra
 Android vérifiée, pas un compilateur Faust exécuté sur le téléphone. iOS reste
 Interpreter-only.
 
+**AOT signifie Ahead-Of-Time compilation, c'est-à-dire compilation anticipée.**
+Le module exécutable est compilé avant l'interprétation musicale, et non quand
+le téléphone ouvre la Piece. Une `.FaustPiece` contient le source Faust et ses
+ressources: Android peut donc la jouer immédiatement avec Interpreter/MIR. Le
+runtime Wasmtime Android charge seulement une `.cwasm` compatible déjà
+précompilée; il n'est pas une chaîne complète de compilation Faust/Wasm/AOT sur
+le téléphone.
+
+Inclure cette chaîne complète augmenterait fortement la taille, les dépendances
+et les risques de compatibilité. Une AOT doit aussi correspondre exactement au
+source, aux ressources, à l'ABI Android, à la version Wasmtime et aux paramètres
+de construction. La requête associe donc un appareil, une Piece et une révision
+de source à une construction Desktop:
+
+```text
+Le téléphone reçoit la Piece -> Interpreter la joue immédiatement
+-> le téléphone exporte une requête Piece/appareil
+-> Desktop compile avec la chaîne complète et fiable
+-> Desktop renvoie l'AOT avec manifeste, provenance et SHA-256
+-> Android vérifie la correspondance exacte avant l'exécution
+```
+
+Après une modification du source ou des ressources, l'ancienne AOT devient
+obsolète et doit être reconstruite. En cas d'incompatibilité de cible, digest,
+capacité, démarrage ou santé audio, Android refuse l'AOT et revient à la Piece
+Interpreter correspondante. Ces étapes garantissent la bonne cible, la bonne
+version et empêchent l'exécution d'un module incorrect ou remplacé.
+
 ## 4. Collections et mises à jour
 
 Dans **Browse Sources**, construisez un modèle 80/T30/C30/P20 ou cochez des
