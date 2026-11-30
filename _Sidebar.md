@@ -1,16 +1,9 @@
-## SHCdyna Wiki
+## SHCdyna
 
-### User guides
-
-- [简体中文](https://github.com/RuolunWeng/SHCdyna/wiki/User-Guide-zh-CN)
-- [English](https://github.com/RuolunWeng/SHCdyna/wiki/User-Guide-en-US)
-- [Français](https://github.com/RuolunWeng/SHCdyna/wiki/User-Guide-fr-FR)
-
-### Technical reference
-
-- [English](https://github.com/RuolunWeng/SHCdyna/wiki/Manual_EN)
-- [Français](https://github.com/RuolunWeng/SHCdyna/wiki/Manual_FR)
-
-### Project
-
-- [Repository](https://github.com/RuolunWeng/SHCdyna)
+- [Documentation home](https://github.com/RuolunWeng/SHCdyna/wiki)
+- [English user guide](https://github.com/RuolunWeng/SHCdyna/wiki/User-Guide-en-US)
+- [简体中文用户指南](https://github.com/RuolunWeng/SHCdyna/wiki/User-Guide-zh-CN)
+- [Guide utilisateur français](https://github.com/RuolunWeng/SHCdyna/wiki/User-Guide-fr-FR)
+- [SHCUI, motion and OSC reference](https://github.com/RuolunWeng/SHCdyna/wiki/Manual_EN)
+- [Référence SHCUI, mouvement et OSC](https://github.com/RuolunWeng/SHCdyna/wiki/Manual_FR)
+- [Android 1.4.1](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.1) · [Desktop 1.4.0](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.0)

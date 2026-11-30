@@ -67,6 +67,35 @@ Dans votre fichier .dsp, déclarez l'interface [SHCUI] requise via des métadonn
 ```
 
 
+### Styles SHCUI et OSC sur Android
+
+Ouvrez la Piece intégrée **SHC_UI** pour essayer les onglets, boutons, curseurs, pads XY, champs numériques, potentiomètres, menus, choix radio, indicateurs, capteurs, niveau du microphone et cues. Cette Piece teste l'interface en silence. Pour entendre le moteur audio, ouvrez une Piece pédagogique.
+
+| Contrôle Faust et type SHCUI | Métadonnée facultative | Affichage Android |
+| --- | --- | --- |
+| `hslider`, `vslider`, `nentry` | `[style:knob]` | Potentiomètre à plage linéaire |
+| `hslider`, `vslider`, `nentry` | `[style:menu{'Low':48;'Middle':60;'High':72}]` | Menu dont les valeurs DSP sont explicites |
+| `hslider`, `vslider` | `[style:radio{'A':0;'B':2;'C':5}]` | Choix visibles associés à ces valeurs |
+| `hbargraph`, `vbargraph` | `[style:led]` ou `[style:numerical]` | Indicateur LED ou numérique |
+| `nentry` | `[unit:Hz]` (facultatif) | Saisie directe et réglage par pas |
+
+Les styles Android sont disponibles depuis la version 1.4.0. À partir d'Android 1.4.1, une Piece AOT applique au chargement la destination et les ports OSC enregistrés. L'Interpreter et l'AOT utilisent les chemins Faust complets et les alias déclarés dans le DSP. Touchez deux fois **Setting** pour régler l'adresse IP de destination, le port d'écoute du téléphone et le port de destination. Les ports UDP par défaut sont 5510 en entrée et 5511 en sortie. Si le port d'entrée est occupé, l'AOT essaie les ports suivants et indique le port réellement ouvert dans le journal Android.
+
+Un alias `[osc:/gain]` convertit la plage 0–1 vers celle du paramètre DSP. Pour −60 à 0 dB, 0,25 donne −45 dB. Le retour OSC effectue la conversion inverse. Avec `[osc:/note 48 72]`, envoyez directement les valeurs MIDI 48, 60 ou 72 du menu. Les appareils doivent pouvoir communiquer sur le réseau utilisé.
+
+<img src="https://github.com/RuolunWeng/SHCdyna/raw/main/screenshot/android-shcui-knobs.png" alt="SHC_UI knobs" width="230"> <img src="https://github.com/RuolunWeng/SHCdyna/raw/main/screenshot/android-shcui-menu.png" alt="SHC_UI menus" width="230">
+
+Exemple Faust avec un potentiomètre, un menu et deux alias OSC.
+
+```faust
+import("stdfaust.lib");
+
+gain = hslider("Gain[SHCUI:Play hslider 5 8 90 45 80 160 220 220][style:knob][unit:dB][osc:/gain]", -30, -60, 0, 0.5);
+note = nentry("Note[SHCUI:Play nentry 5 62 90 30 80 180 140 220][style:menu{'Low':48;'Middle':60;'High':72}][osc:/note 48 72]", 60, 48, 72, 1);
+
+process = os.osc(ba.midikey2hz(note)) * ba.db2linear(gain) * 0.1;
+```
+
 ### Détection de Mouvements : "motion.lib"
 
 - **Description** : Créer des interactions via des capteurs de mouvement intégrés dans iOS. Ces descripteurs peuvent être utilisés pour moduler divers paramètres audio en fonction des mouvements de l'utilisateur.
@@ -112,7 +141,7 @@ Double-cliquez sur "Réglage" pour configurer les paramètres depuis l'applicati
 
 ## Installation
 
-Téléchargez et installez l'application SHCdyna depuis l'App Store.
+Téléchargez les paquets Android et Desktop dans les [Releases GitHub](https://github.com/RuolunWeng/SHCdyna/releases). Pour iOS, installez SHCdyna depuis l’[App Store](https://apps.apple.com/app/shcdyna/id6504476288).
 
 ## Utilisation
 
@@ -127,7 +156,7 @@ Note :
 1. Préparez votre "yourInstrument.dsp" programmé en langage Faust.
 2. Compressez directement tous les fichiers sources (sons, bibliothèques) dans un fichier .zip.
 3. Renommez ce fichier en "yourInstrument.FaustPiece".
-4. Utilisez AirDrop pour transférer le fichier.
+4. Transférez la Piece depuis Desktop Companion. AirDrop est aussi disponible sur iOS.
 5. Double-cliquez sur "Charger" pour rechercher et charger votre .FaustPiece depuis SHCdyna.
 6. Double-cliquez sur la pièce dans le menu pour la jouer ou la supprimer.
 
@@ -152,7 +181,6 @@ Note :
 
 ## Plus d'Info
 L'application **SHCdyna** est la suite du projet Open Source **‘faust2smartphone’**. **‘faust2smartphone’** permet de générer des applications autonomes iOS/Android pour le **Smart Hand Computer** à partir du même code utilisé pour **SHCdyna**.
-Actuellement, **SHCdyna** n'est pas disponible pour Android.
 
 **Liens Utiles**:  
 - [SHCdyna](https://www.lisilog.com/en/shcdyna-en/)  

@@ -1,6 +1,6 @@
-[Home](https://github.com/RuolunWeng/SHCdyna/wiki) · [简体中文](https://github.com/RuolunWeng/SHCdyna/wiki/User-Guide-zh-CN) · **English** · [Français](https://github.com/RuolunWeng/SHCdyna/wiki/User-Guide-fr-FR)
+# SHCdyna User Guide
 
-# SHCdyna 1.1.0 User Manual
+Downloads · [Android 1.4.1](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.1) · [Desktop 1.4.0](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.0)
 
 SHCdyna turns Faust DSP into a touchable, motion-aware mobile instrument. This
 manual is for musicians, students, teachers, and performers. It covers the
@@ -22,18 +22,27 @@ contain any selected valid Pieces.
 
 ### Desktop on Windows
 
-Run `SHCdyna-Faust-Desktop-Setup-x64.exe` and launch **SHCdyna Faust Desktop**.
+Run `SHCdyna-Desktop-Setup-x64.exe` and launch **SHCdyna Desktop**.
 Open **Setup** and choose **Check Again**. The Windows package includes the
 Android platform tools and a WebView2 bootstrapper. **Open Guided Installer** can
 help install Faust, Wasmtime, Bash, jq, and archive tools. Restart Desktop after
 tool installation. **App ready** is enough for authoring; Android transfer needs
 **Android ready**; Android AOT needs **AOT ready**.
 
+For a distributed copy, choose **Import or Renew License** in Setup and select
+the `.SHCdynaLicense` supplied with the installer. The same license format works
+on Windows and macOS and is not tied to one computer. Setup shows its UTC
+expiration and remaining days. Import a newly supplied signed file to renew it.
+
 ### Desktop on macOS
 
 Open the signed DMG, drag the app to Applications, then inspect **Setup**.
 Use **Open Guided Installer** for Android and AOT tools. macOS provides the
 system sharing service used by **Share to iOS...**.
+
+Import the supplied `.SHCdynaLicense` from Setup in the same way as Windows.
+When a license is missing or expired, authoring, browsing, export, and backup
+remain available; transfer, iOS sharing, and Android AOT operations are blocked.
 
 ### Android and iOS
 
@@ -86,14 +95,26 @@ After source or resources change, the old AOT is stale and must be rebuilt.
 Android rejects a target, digest, capability, startup, or audio-health mismatch
 and returns to the matching Interpreter Piece. The extra steps provide correct
 targeting, exact version correspondence, and protection from incorrect or
-replaced executable material. iOS currently remains interpreter-only.
+replaced executable material. This rule applies to both a standalone
+`.FaustPiece` import and a Collection member update: Android marks the old
+same-name AOT stale, stops it if it is running, loads the new source through
+Interpreter, and exports a fresh request. The old AOT files remain only for
+diagnosis; do not delete the whole Piece just to update it. Refresh Desktop
+requests and use the matching row's **Build + Deploy** or **Generate + Rebuild
+AOT**. iOS currently remains interpreter-only.
 
 ## 4. Collections
 
-In **Browse Sources**, choose a teaching preset (80, T30, C30, or P20), or use
+In **Browse Sources**, choose a teaching preset (85, T30, C30, P20, or A5), or use
 the custom builder to check any valid Piece rows. Give the package a name and,
 for durable updates, a stable Collection ID. Build once, verify it, and transfer
 that exact `.FaustPieceCollection`.
+
+To open a Collection received from a teacher, student, or another computer,
+choose **Browse Sources → FaustPiece Collection → Open Collection File...**.
+Desktop validates the archive, safely copies it into the managed Collection
+library, and restores its name, stable ID, and members. It can then be edited or
+sent directly to Android.
 
 First, remember: a **Collection is a package plus management history, not a
 folder on the phone**. After import, every `.FaustPiece` remains an independent
@@ -126,23 +147,53 @@ The result is:
 | Conflict or unchecked | Old version kept | Kept as-is |
 
 Updating a Collection therefore does **not** automatically rebuild every AOT.
-It updates the interpreter Pieces first; AOT still requires an explicit checked
-selection in Desktop Deploy. A stale AOT is not run and does not affect other
-Pieces.
+The import updates the interpreter Pieces first. In Desktop Deploy, click **Use Selected** to build AOT for a subset. With no locked selection, the action targets all Collection members. The updated Piece uses the Interpreter until a matching AOT build is deployed.
+
+When an updated Piece was running through AOT, Android stops that old runtime
+and immediately falls back to the updated Interpreter Piece. The Piece menu and
+Runtime status show `AOT stale — rebuild required`; Desktop Deploy offers
+**Generate + Rebuild AOT**, which refreshes its request and then builds/deploys
+the matching AOT in one confirmed action.
+
+### Update one Piece
+
+You do not need to remember the old name, ID, or every member. In **Browse
+Sources**, select the saved package under **Existing collection**, then choose
+**Open for Editing**. Desktop verifies the package, restores its name and
+`collectionId`, extracts every original member into the **Collection Editing
+Workspace**, and selects all members.
+
+In the **Update an existing Collection** panel, choose the original member and
+then **Choose Replacement FaustPiece...**. Select the new export from FaustIDE
+or Playground. Its download filename may differ: Desktop keeps the original
+member name, validates that the replacement is a readable archive containing
+DSP source, and only then replaces the editing copy. Invalid replacements keep
+the original member; identical content is reported as unchanged. Choose
+**Package Updated Collection** or **Package + Send to Android**. On Android,
+check only the Update row and choose **Import Selected**. Reopen the Piece in
+the Interpreter before AOT work. The source-scan workflow remains available for
+multi-member changes.
+
+For a new AOT, select the sent Collection in **Deploy > Imported Collection
+AOT**. Search for and check the changed Piece, then click **Use Selected** to
+lock that scope before **Generate Requests (Selected or All)**. Keep that scope
+for **Android Build + Deploy AOT**. If **Use Selected** is not clicked, every
+Collection action targets all members. The old AOT becomes stale but is not
+physically deleted. Use **Android Delete AOT** only when you explicitly want to
+remove it; this keeps the updated Piece.
 
 The same package can be transferred to iOS through AirDrop, Files, iCloud Drive,
 or Finder. iOS remains interpreter-only; Android AOT controls do not apply.
-
 Deletion depends on what you want to remove:
 
 | Action | Result | Does not do |
 | --- | --- | --- |
 | Delete or move the Desktop `.FaustPieceCollection` file | Removes only the local transfer package | Does not remove imported Android Pieces |
-| **Android Delete AOT** | Removes AOT for checked Pieces | Keeps Pieces, controls, and other AOT |
-| **Android Delete Pieces** | Removes checked Android Pieces and their AOT/deploy records | Does not remove Desktop sources or unchecked Pieces |
+| **Android Delete AOT** | Removes AOT for the locked selection, or all Collection members by default | Keeps Pieces and controls |
+| **Android Delete Pieces** | Removes Pieces and AOT/deploy records for the locked selection, or all members by default | Does not remove Desktop sources |
 
-There is intentionally no “delete the whole Collection and empty the phone”
-shortcut. A Piece may be used independently or referenced by another
+Whole-Collection deletion is available when no selected scope is locked and
+always requires confirmation. Use it carefully: a Piece may be used independently or referenced by another
 Collection. If a Piece is omitted from the next revision, it can be removed from
 that Collection's membership while remaining on the phone for another
 Collection. Physical deletion is different: the current **Android Delete
@@ -153,17 +204,20 @@ Use **Android Delete AOT** when only the AOT should go away. Use **Android Delet
 Pieces** only after confirming that no other installed Collection references the
 Piece.
 
-An empty selection is rejected, never interpreted as “all”. Running, locally
+Collection actions default to all members. To limit the scope, search or check
+rows and click **Use Selected**; checkmarks alone do not change the active
+scope. Clear the locked scope to return to all members. Running, locally
 modified, unowned, or ambiguously owned Pieces can be excluded and reported.
 Deleting the Desktop package does not undo a previous phone import.
 
 ## 5. Teaching Collection tutorial
 
 The learning path is **T fundamentals -> C combinations -> P performance
-systems**. T01-T05 teach signal foundations; T06-T10 touch; T11-T15 motion;
+systems -> A mobile course adaptations**. T01-T05 teach signal foundations; T06-T10 touch; T11-T15 motion;
 T16-T20 microphone; T21-T25 rhythm and form; T26-T30 synthesis and space.
 C01-C30 combine these modules. P01-P20 add soundfiles, source routing, cues,
-and performance systems.
+and performance systems. A01-A05 reinterpret selected Faust DSP course lessons
+as phone-first instruments using large touch regions and motion sensors.
 
 ### T01: the smallest complete instrument
 
@@ -210,7 +264,25 @@ For every motion lesson: grant permission, observe the still baseline, move one
 axis slowly, return to center, try a quick gesture, then compare Interpreter and
 AOT. A hidden motion parameter is not a touch control.
 
-## 6. Troubleshooting
+## 6. SHCUI styles and OSC on Android
+
+Open the built-in **SHC_UI** Piece to try tabs, buttons, sliders, XY Pads, numeric entries, knobs, menus, radio choices, meters, motion, microphone level, and cues. SHC_UI is a silent interface test. Use a teaching Piece to hear the sound engine.
+
+| Faust widget and SHCUI type | Optional metadata | Android display |
+| --- | --- | --- |
+| `hslider`, `vslider`, `nentry` | `[style:knob]` | Rotary control with a linear range |
+| `hslider`, `vslider`, `nentry` | `[style:menu{'Low':48;'Middle':60;'High':72}]` | Menu with explicit DSP values |
+| `hslider`, `vslider` | `[style:radio{'A':0;'B':2;'C':5}]` | Visible choices backed by the listed values |
+| `hbargraph`, `vbargraph` | `[style:led]` or `[style:numerical]` | LED or numeric meter |
+| `nentry` | `[unit:Hz]` (optional) | Numeric entry with step controls and direct editing |
+
+The Android control styles arrived in 1.4.0. An Android 1.4.1 or newer build applies the saved OSC destination and ports when an AOT Piece loads. Both Interpreter and AOT exchange full Faust parameter paths and the short aliases declared in the DSP. Double-tap **Setting** to change the destination IP, the phone's listening port, or the destination port. Start with UDP 5510 in and 5511 out. When the input port is busy, AOT tries later available ports and reports the actual port in the Android log.
+
+An alias such as `[osc:/gain]` maps 0–1 onto the parameter's DSP range. For a range of −60 to 0 dB, sending 0.25 sets −45 dB, and outgoing alias feedback uses the inverse mapping. An explicit range such as `[osc:/note 48 72]` lets the sender use MIDI note values directly. Send 48, 60, or 72 for this menu. Use two devices on the same reachable network and send to the phone's actual listening port.
+
+[SHCUI and OSC reference](https://github.com/RuolunWeng/SHCdyna/wiki/Manual_EN)
+
+## 7. Troubleshooting
 
 | Symptom | First response |
 | --- | --- |

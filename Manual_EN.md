@@ -1,4 +1,4 @@
-Welcome to the SHCdyna wiki!
+# SHCdyna technical manual
 
 ## Features
 
@@ -67,9 +67,38 @@ In your .dsp file, declare the required [SHCUI] interface via metadata, which wi
 ```
 
 
+### SHCUI styles and OSC on Android
+
+Open the built-in **SHC_UI** Piece to try tabs, buttons, sliders, XY Pads, numeric entries, knobs, menus, radio choices, meters, motion, microphone level, and cues. SHC_UI is a silent interface test. Use a teaching Piece to hear the sound engine.
+
+| Faust widget and SHCUI type | Optional metadata | Android display |
+| --- | --- | --- |
+| `hslider`, `vslider`, `nentry` | `[style:knob]` | Rotary control with a linear range |
+| `hslider`, `vslider`, `nentry` | `[style:menu{'Low':48;'Middle':60;'High':72}]` | Menu with explicit DSP values |
+| `hslider`, `vslider` | `[style:radio{'A':0;'B':2;'C':5}]` | Visible choices backed by the listed values |
+| `hbargraph`, `vbargraph` | `[style:led]` or `[style:numerical]` | LED or numeric meter |
+| `nentry` | `[unit:Hz]` (optional) | Numeric entry with step controls and direct editing |
+
+The Android control styles arrived in 1.4.0. An Android 1.4.1 or newer build applies the saved OSC destination and ports when an AOT Piece loads. Both Interpreter and AOT exchange full Faust parameter paths and the short aliases declared in the DSP. Double-tap **Setting** to change the destination IP, the phone's listening port, or the destination port. Start with UDP 5510 in and 5511 out. When the input port is busy, AOT tries later available ports and reports the actual port in the Android log.
+
+An alias such as `[osc:/gain]` maps 0–1 onto the parameter's DSP range. For a range of −60 to 0 dB, sending 0.25 sets −45 dB, and outgoing alias feedback uses the inverse mapping. An explicit range such as `[osc:/note 48 72]` lets the sender use MIDI note values directly. Send 48, 60, or 72 for this menu. Use two devices on the same reachable network and send to the phone's actual listening port.
+
+<img src="https://github.com/RuolunWeng/SHCdyna/raw/main/screenshot/android-shcui-knobs.png" alt="SHC_UI knobs" width="230"> <img src="https://github.com/RuolunWeng/SHCdyna/raw/main/screenshot/android-shcui-menu.png" alt="SHC_UI menus" width="230">
+
+Minimal Faust example that uses a knob, a menu, and two OSC aliases.
+
+```faust
+import("stdfaust.lib");
+
+gain = hslider("Gain[SHCUI:Play hslider 5 8 90 45 80 160 220 220][style:knob][unit:dB][osc:/gain]", -30, -60, 0, 0.5);
+note = nentry("Note[SHCUI:Play nentry 5 62 90 30 80 180 140 220][style:menu{'Low':48;'Middle':60;'High':72}][osc:/note 48 72]", 60, 48, 72, 1);
+
+process = os.osc(ba.midikey2hz(note)) * ba.db2linear(gain) * 0.1;
+```
+
 ### Motion Sensing: "motion.lib"
 
-- **Description**: Create interactions via integrated motion sensors in iOS. These descriptors can be used to modulate various audio parameters based on user movements.
+- **Description**: Create interactions via integrated motion sensors on supported Android and iOS devices. These descriptors can be used to modulate various audio parameters based on user movements.
   
 - **Available "motion.lib" Types**: Inclinations, shock, rotation speed, angular captures...
 
@@ -97,7 +126,7 @@ touchGate = checkbox("SHC_Pad [SHCUI: DEMO pad 0 0 100 100 0 255 0 200] [osc:/to
 ```
 
 #### "osc" Configuration
-Ensure your iOS device is connected to the same network as your computer, for example. Double-click "Setting" to configure the OSC parameters from the application.
+Connect the phone and the controller to a network where both can communicate. Double-tap **Setting** and set the OSC destination and ports.
 
 ### Additional Parameter Display: "showName"
 - **Description**: Display for adjusting certain parameters via the setting user interface.
@@ -112,7 +141,7 @@ Double-click "Setting" to configure the parameters from the application.
 
 ## Installation
 
-Download and install the SHCdyna application from the App Store.
+Download Android and Desktop packages from [GitHub Releases](https://github.com/RuolunWeng/SHCdyna/releases). Install SHCdyna for iOS from the [App Store](https://apps.apple.com/app/shcdyna/id6504476288).
 
 ## Usage
 
@@ -127,7 +156,7 @@ Note:
 1. Prepare your "yourInstrument.dsp" programmed in Faust language.
 2. Compress all source files (sounds, libraries) directly into a .zip file.
 3. Rename this file to "yourInstrument.FaustPiece".
-4. Use AirDrop to transfer the file.
+4. Transfer the Piece with Desktop Companion or a supported file-sharing method. On iOS you can also use AirDrop.
 5. Double-click "Load" to search and load your .FaustPiece from SHCdyna.
 6. Double-click the piece in the menu to play or delete.
 
@@ -152,7 +181,7 @@ Note:
 
 ## More Info
 The SHCdyna application is the continuation of the Open Source project ‘faust2smartphone’. ‘faust2smartphone’ allows generating standalone iOS/Android applications for Smart Hand Computer from the same code used for SHCdyna.
-SHCdyna is currently not available for Android.
+
 
 **Useful Links**:   
 - [SHCdyna](https://www.lisilog.com/en/shcdyna-en/)  

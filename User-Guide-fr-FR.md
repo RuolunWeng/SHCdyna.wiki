@@ -1,6 +1,6 @@
-[Accueil](https://github.com/RuolunWeng/SHCdyna/wiki) · [简体中文](https://github.com/RuolunWeng/SHCdyna/wiki/User-Guide-zh-CN) · [English](https://github.com/RuolunWeng/SHCdyna/wiki/User-Guide-en-US) · **Français**
+# Manuel utilisateur SHCdyna
 
-# Manuel utilisateur SHCdyna 1.1.0
+Téléchargements · [Android 1.4.1](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.1) · [Desktop 1.4.0](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.0)
 
 SHCdyna transforme un programme Faust en instrument mobile contrôlable par le
 doigt, l'inclinaison, le mouvement, le microphone et les fichiers sonores. Ce
@@ -20,13 +20,23 @@ personnalisée peut contenir n'importe quelles Pieces valides sélectionnées.
 
 ## 2. Installation
 
-Sur Windows, lancez `SHCdyna-Faust-Desktop-Setup-x64.exe`, ouvrez **Setup** et
+Sur Windows, lancez `SHCdyna-Desktop-Setup-x64.exe`, ouvrez **Setup** et
 cliquez **Check Again**. Le paquet contient les outils Android et l'amorceur
 WebView2. **Open Guided Installer** aide à installer Faust, Wasmtime, Bash, jq et
 les outils d'archives. Redémarrez Desktop après leur installation.
 
+Pour une copie distribuée, choisissez **Import or Renew License** dans Setup et
+sélectionnez la `.SHCdynaLicense` fournie avec l'installateur. Le même format
+fonctionne sur Windows et macOS et n'est pas lié à une machine. Setup affiche
+l'expiration UTC et les jours restants; importez un nouveau fichier signé pour
+renouveler la licence.
+
 Sur macOS, ouvrez le DMG signé, placez l'application dans Applications, puis
 vérifiez **Setup**. Le service macOS est utilisé par **Share to iOS...**.
+
+Sans licence active, FaustIDE, Playground, la navigation, l'export et la
+sauvegarde restent disponibles. Le transfert vers un appareil, le partage iOS
+et les opérations AOT Android sont désactivés.
 
 Installez l'APK Android depuis une source de confiance et autorisez le
 microphone. Pour le transfert Desktop, activez les options développeur et le
@@ -70,15 +80,30 @@ Le téléphone reçoit la Piece -> Interpreter la joue immédiatement
 Après une modification du source ou des ressources, l'ancienne AOT devient
 obsolète et doit être reconstruite. En cas d'incompatibilité de cible, digest,
 capacité, démarrage ou santé audio, Android refuse l'AOT et revient à la Piece
-Interpreter correspondante. Ces étapes garantissent la bonne cible, la bonne
+Interpreter correspondante. Cette règle vaut aussi bien pour l'import d'une
+`.FaustPiece` indépendante que pour la mise à jour d'un membre de Collection:
+Android rend obsolète l'ancienne AOT du même nom, l'arrête si elle fonctionne,
+charge la nouvelle source avec l'Interpreter et exporte une nouvelle requête.
+Les anciens fichiers AOT sont conservés uniquement pour le diagnostic; il ne
+faut pas supprimer toute la Piece pour la mettre à jour. Actualisez les requêtes
+dans Desktop, puis utilisez **Build + Deploy** ou **Generate + Rebuild AOT** sur
+la ligne correspondante. Ces étapes garantissent la bonne cible, la bonne
 version et empêchent l'exécution d'un module incorrect ou remplacé.
 
 ## 4. Collections et mises à jour
 
-Dans **Browse Sources**, construisez un modèle 80/T30/C30/P20 ou cochez des
+Dans **Browse Sources**, construisez un modèle 85/T30/C30/P20/A5 ou cochez des
 Pieces pour une Collection personnalisée. Donnez-lui un nom et, pour les mises
 à jour, un identifiant stable. Transférez exactement le fichier vérifié créé par
 Desktop.
+
+Pour ouvrir un paquet qui se trouve ailleurs sur l'ordinateur, cliquez sur
+**Open Collection File...** et choisissez directement son fichier
+`.FaustPieceCollection`. Desktop le vérifie, en conserve une copie dans la
+bibliothèque de Collections sans écraser un fichier différent portant le même
+nom, puis restaure son nom, son `collectionId` et ses membres dans l'espace de
+travail d'édition. Le bouton **Send Collection to Android** peut ensuite envoyer
+immédiatement ce paquet vérifié, sans l'empaqueter à nouveau.
 
 Retenez d'abord ceci: une **Collection est un paquet et un historique de gestion,
 pas un dossier dans le téléphone**. Après l'import, chaque `.FaustPiece` reste
@@ -109,16 +134,50 @@ obsolète et demande un nouveau **Build + Deploy**. Un conflit conserve l'ancien
 version. La mise à jour d'une Collection ne reconstruit donc jamais toutes les
 AOT automatiquement.
 
+### Mettre à jour une seule Piece
+
+Il n'est pas nécessaire de mémoriser le nom, l'ID ou tous les membres. Dans
+**Browse Sources**, choisissez le paquet dans **Existing collection**, puis
+**Open for Editing**. Desktop vérifie le paquet, restaure son nom et son
+`collectionId`, extrait tous ses membres dans le **Collection Editing Workspace**
+et les sélectionne.
+
+Dans le panneau **Update an existing Collection**, choisissez le membre
+d'origine, puis **Choose Replacement FaustPiece...** et sélectionnez le nouvel
+export de FaustIDE ou Playground. Son nom de téléchargement peut être différent:
+Desktop conserve le nom du membre d'origine, vérifie que l'archive contient une
+source DSP, puis remplace seulement la copie d'édition. Un fichier invalide
+conserve l'ancien membre et un contenu identique est signalé comme inchangé.
+Utilisez **Package Updated Collection** ou **Package + Send to Android**. Sur
+Android, cochez seulement la ligne Update et choisissez **Import Selected**;
+ouvrez d'abord la Piece avec l'Interpreter. Le scan des sources reste disponible
+pour remplacer plusieurs membres.
+
+Pour une nouvelle AOT, choisissez la Collection envoyée dans **Deploy > Imported
+Collection AOT**. Recherchez et cochez la Piece modifiée, puis cliquez sur
+**Utiliser la sélection** pour verrouiller cette portée avant **Generate
+Requests (Selected or All)**. Conservez cette portée pour **Android Build +
+Deploy AOT**. Sans **Utiliser la sélection**, chaque action cible tous les
+membres. L'ancienne AOT devient
+obsolète mais n'est pas supprimée physiquement. Utilisez **Android Delete AOT**
+seulement pour la supprimer explicitement; la nouvelle Piece est conservée.
+Si cette Piece fonctionnait auparavant en AOT, Android arrête l'ancien runtime
+et revient immédiatement à l'Interpreter mis à jour. Le menu Piece et Runtime
+affichent `AOT stale — rebuild required`; Desktop propose **Generate + Rebuild
+AOT** pour régénérer la requête puis construire et déployer la nouvelle AOT en
+une seule action confirmée.
+
 Pour supprimer, distinguez trois objets:
 
 | Action | Résultat | Ne fait pas |
 | --- | --- | --- |
 | Supprimer ou déplacer le fichier Collection du Desktop | Supprime seulement le paquet de transfert local | Ne supprime pas les Pieces déjà importées sur Android |
-| **Android Delete AOT** | Supprime l'AOT des Pieces cochées | Ne supprime pas les Pieces |
-| **Android Delete Pieces** | Supprime les Pieces Android cochées et leurs traces AOT/déploiement | Ne supprime pas les sources Desktop ni les lignes non cochées |
+| **Android Delete AOT** | Supprime l'AOT de la portée verrouillée, ou de tous les membres par défaut | Ne supprime pas les Pieces |
+| **Android Delete Pieces** | Supprime les Pieces et leurs traces AOT/déploiement dans la portée verrouillée, ou tous les membres par défaut | Ne supprime pas les sources Desktop |
 
-Il n'existe volontairement pas de bouton « supprimer la Collection et vider le
-téléphone »: une Piece peut être utilisée seule ou par une autre Collection.
+La suppression de toute la Collection est disponible sans portée verrouillée
+et demande toujours une confirmation. Utilisez-la avec prudence : une Piece
+peut être utilisée seule ou par une autre Collection.
 Si une Piece appartient à plusieurs Collections, l'omettre de la prochaine
 révision peut retirer son lien avec cette Collection tout en la conservant sur le
 téléphone pour l'autre Collection. La commande **Android Delete Pieces**, elle,
@@ -127,8 +186,10 @@ n'est pas un simple détachement. Ne l'utilisez pas pour une Piece partagée.
 
 Utilisez **Android Delete AOT** pour supprimer seulement l'AOT. Utilisez
 **Android Delete Pieces** seulement après avoir vérifié qu'aucune autre
-Collection installée ne référence la Piece. Une sélection vide est refusée,
-jamais interprétée comme « tout ».
+Collection installée ne référence la Piece. Les actions ciblent tous les
+membres par défaut. Pour limiter la portée, recherchez ou cochez des lignes,
+puis cliquez sur **Utiliser la sélection** ; les coches seules ne changent pas
+la portée active. Effacer la portée verrouillée rétablit tous les membres.
 
 ## 5. Tutoriel Teaching Pieces
 
@@ -136,7 +197,8 @@ Suivez **T (fondamentaux) -> C (combinaisons) -> P (systèmes de performance)**.
 T01-T05 présentent les oscillateurs et le signal; T06-T10 le toucher; T11-T15
 les capteurs de mouvement; T16-T20 le microphone; T21-T25 le rythme et les
 scènes; T26-T30 la synthèse et l'espace. C01-C30 combinent ces modules et
-P01-P20 ajoutent les fichiers sonores et le routage de sources.
+P01-P20 ajoutent les fichiers sonores et le routage de sources. A01-A05
+réinterprètent des leçons du cours Faust DSP pour le tactile et les capteurs du téléphone.
 
 ### T01: premier instrument
 
@@ -165,7 +227,25 @@ bougez un axe lentement, revenez au centre, essayez un geste rapide et comparez
 Interpreter et AOT. Un paramètre Faust caché réservé au mouvement n'est pas un
 curseur tactile.
 
-## 6. Dépannage
+## 6. Styles SHCUI et OSC sur Android
+
+Ouvrez la Piece intégrée **SHC_UI** pour essayer les onglets, boutons, curseurs, pads XY, champs numériques, potentiomètres, menus, choix radio, indicateurs, capteurs, niveau du microphone et cues. Cette Piece teste l'interface en silence. Pour entendre le moteur audio, ouvrez une Piece pédagogique.
+
+| Contrôle Faust et type SHCUI | Métadonnée facultative | Affichage Android |
+| --- | --- | --- |
+| `hslider`, `vslider`, `nentry` | `[style:knob]` | Potentiomètre à plage linéaire |
+| `hslider`, `vslider`, `nentry` | `[style:menu{'Low':48;'Middle':60;'High':72}]` | Menu dont les valeurs DSP sont explicites |
+| `hslider`, `vslider` | `[style:radio{'A':0;'B':2;'C':5}]` | Choix visibles associés à ces valeurs |
+| `hbargraph`, `vbargraph` | `[style:led]` ou `[style:numerical]` | Indicateur LED ou numérique |
+| `nentry` | `[unit:Hz]` (facultatif) | Saisie directe et réglage par pas |
+
+Les styles Android sont disponibles depuis la version 1.4.0. À partir d'Android 1.4.1, une Piece AOT applique au chargement la destination et les ports OSC enregistrés. L'Interpreter et l'AOT utilisent les chemins Faust complets et les alias déclarés dans le DSP. Touchez deux fois **Setting** pour régler l'adresse IP de destination, le port d'écoute du téléphone et le port de destination. Les ports UDP par défaut sont 5510 en entrée et 5511 en sortie. Si le port d'entrée est occupé, l'AOT essaie les ports suivants et indique le port réellement ouvert dans le journal Android.
+
+Un alias `[osc:/gain]` convertit la plage 0–1 vers celle du paramètre DSP. Pour −60 à 0 dB, 0,25 donne −45 dB. Le retour OSC effectue la conversion inverse. Avec `[osc:/note 48 72]`, envoyez directement les valeurs MIDI 48, 60 ou 72 du menu. Les appareils doivent pouvoir communiquer sur le réseau utilisé.
+
+[Référence SHCUI et OSC](https://github.com/RuolunWeng/SHCdyna/wiki/Manual_FR)
+
+## 7. Dépannage
 
 | Problème | Première action |
 | --- | --- |
