@@ -181,7 +181,7 @@ Note:
 
 ## More Info
 The SHCdyna application is the continuation of the Open Source project ‘faust2smartphone’. ‘faust2smartphone’ allows generating standalone iOS/Android applications for Smart Hand Computer from the same code used for SHCdyna.
-
+SHCdyna is available for Android and iOS. Android 1.4.2 supports OSC and bidirectional MIDI 1.0 CC in Interpreter and verified AOT; Interpreter/MIR remains the default. iOS 1.5.2 includes expanded SHCUI controls and MIDI/OSC updates. See the current user guides and release page for details.
 
 **Useful Links**:   
 - [SHCdyna](https://www.lisilog.com/en/shcdyna-en/)  
