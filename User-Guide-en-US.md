@@ -1,6 +1,6 @@
 # SHCdyna User Guide
 
-Downloads · [Android 1.4.1](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.1) · [Desktop 1.4.0](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.0)
+Downloads · [Android 1.4.2](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.2) · [Desktop 1.4.0](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.0)
 
 SHCdyna turns Faust DSP into a touchable, motion-aware mobile instrument. This
 manual is for musicians, students, teachers, and performers. It covers the
@@ -276,11 +276,13 @@ Open the built-in **SHC_UI** Piece to try tabs, buttons, sliders, XY Pads, numer
 | `hbargraph`, `vbargraph` | `[style:led]` or `[style:numerical]` | LED or numeric meter |
 | `nentry` | `[unit:Hz]` (optional) | Numeric entry with step controls and direct editing |
 
-The Android control styles arrived in 1.4.0. An Android 1.4.1 or newer build applies the saved OSC destination and ports when an AOT Piece loads. Both Interpreter and AOT exchange full Faust parameter paths and the short aliases declared in the DSP. Double-tap **Setting** to change the destination IP, the phone's listening port, or the destination port. Start with UDP 5510 in and 5511 out. When the input port is busy, AOT tries later available ports and reports the actual port in the Android log.
+Android control styles arrived in 1.4.0. Android 1.4.2 saves OSC and MIDI preferences per Piece and applies them on the next Piece load. OSC is off by default on new installs; upgrades preserve the previous OSC behavior. MIDI is off by default and can be used independently of OSC. Both Interpreter and verified AOT support OSC and bidirectional MIDI 1.0 CC. Both Interpreter and AOT exchange full Faust parameter paths and the short aliases declared in the DSP. Double-tap **Setting** to change the destination IP, the phone's listening port, or the destination port. Start with UDP 5510 in and 5511 out. When the input port is busy, AOT tries later available ports and reports the actual port in the Android log. Choose an Android MIDI device in Settings to route mapped CC controls.
 
 An alias such as `[osc:/gain]` maps 0–1 onto the parameter's DSP range. For a range of −60 to 0 dB, sending 0.25 sets −45 dB, and outgoing alias feedback uses the inverse mapping. An explicit range such as `[osc:/note 48 72]` lets the sender use MIDI note values directly. Send 48, 60, or 72 for this menu. Use two devices on the same reachable network and send to the phone's actual listening port.
 
 [SHCUI and OSC reference](https://github.com/RuolunWeng/SHCdyna/wiki/Manual_EN)
+
+iOS 1.5.2 expands SHCUI with knobs, menus, radio selectors, numeric entries, LED indicators and numerical meters. iOS continues to run Pieces with the libfaust Interpreter.
 
 ## 7. Troubleshooting
 

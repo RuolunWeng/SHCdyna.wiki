@@ -6,4 +6,4 @@
 - [Guide utilisateur français](https://github.com/RuolunWeng/SHCdyna/wiki/User-Guide-fr-FR)
 - [SHCUI, motion and OSC reference](https://github.com/RuolunWeng/SHCdyna/wiki/Manual_EN)
 - [Référence SHCUI, mouvement et OSC](https://github.com/RuolunWeng/SHCdyna/wiki/Manual_FR)
-- [Android 1.4.1](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.1) · [Desktop 1.4.0](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.0)
+- [Android 1.4.2](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.2) · [Desktop 1.4.0](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.0)

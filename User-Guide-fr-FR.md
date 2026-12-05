@@ -1,6 +1,6 @@
 # Manuel utilisateur SHCdyna
 
-Téléchargements · [Android 1.4.1](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.1) · [Desktop 1.4.0](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.0)
+Téléchargements · [Android 1.4.2](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.2) · [Desktop 1.4.0](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.0)
 
 SHCdyna transforme un programme Faust en instrument mobile contrôlable par le
 doigt, l'inclinaison, le mouvement, le microphone et les fichiers sonores. Ce
@@ -239,11 +239,13 @@ Ouvrez la Piece intégrée **SHC_UI** pour essayer les onglets, boutons, curseur
 | `hbargraph`, `vbargraph` | `[style:led]` ou `[style:numerical]` | Indicateur LED ou numérique |
 | `nentry` | `[unit:Hz]` (facultatif) | Saisie directe et réglage par pas |
 
-Les styles Android sont disponibles depuis la version 1.4.0. À partir d'Android 1.4.1, une Piece AOT applique au chargement la destination et les ports OSC enregistrés. L'Interpreter et l'AOT utilisent les chemins Faust complets et les alias déclarés dans le DSP. Touchez deux fois **Setting** pour régler l'adresse IP de destination, le port d'écoute du téléphone et le port de destination. Les ports UDP par défaut sont 5510 en entrée et 5511 en sortie. Si le port d'entrée est occupé, l'AOT essaie les ports suivants et indique le port réellement ouvert dans le journal Android.
+Les styles Android sont disponibles depuis la version 1.4.0. Android 1.4.2 mémorise les préférences OSC et MIDI par Piece et les applique au prochain chargement. OSC est désactivé par défaut sur une nouvelle installation; une mise à niveau conserve le comportement OSC précédent. MIDI est désactivé par défaut et fonctionne indépendamment d'OSC. Interpreter et AOT vérifiée prennent en charge OSC et MIDI 1.0 CC bidirectionnel. L'Interpreter et l'AOT utilisent les chemins Faust complets et les alias déclarés dans le DSP. Touchez deux fois **Setting** pour régler l'adresse IP de destination, le port d'écoute du téléphone et le port de destination. Les ports UDP par défaut sont 5510 en entrée et 5511 en sortie. Si le port d'entrée est occupé, l'AOT essaie les ports suivants et indique le port réellement ouvert dans le journal Android. Sélectionnez un appareil MIDI Android dans les réglages pour router les contrôles CC associés.
 
 Un alias `[osc:/gain]` convertit la plage 0–1 vers celle du paramètre DSP. Pour −60 à 0 dB, 0,25 donne −45 dB. Le retour OSC effectue la conversion inverse. Avec `[osc:/note 48 72]`, envoyez directement les valeurs MIDI 48, 60 ou 72 du menu. Les appareils doivent pouvoir communiquer sur le réseau utilisé.
 
 [Référence SHCUI et OSC](https://github.com/RuolunWeng/SHCdyna/wiki/Manual_FR)
+
+iOS 1.5.2 enrichit SHCUI avec des potentiomètres, menus, sélecteurs radio, champs numériques, indicateurs LED et afficheurs numériques. iOS continue d’exécuter les Pieces avec l’Interpreter libfaust.
 
 ## 7. Dépannage
 

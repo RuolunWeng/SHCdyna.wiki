@@ -1,6 +1,6 @@
 # SHCdyna 用户指南
 
-下载 · [Android 1.4.1](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.1) · [Desktop 1.4.0](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.0)
+下载 · [Android 1.4.2](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.2) · [Desktop 1.4.0](https://github.com/RuolunWeng/SHCdyna/releases/tag/v1.4.0)
 
 SHCdyna 把 Faust 音频程序变成可以触摸、倾斜、摇动、接收麦克风和播放
 声音文件的移动乐器。本说明面向普通用户、教师、学生和现场演奏者。
@@ -350,11 +350,13 @@ process = os.triangle(freq) * gate * level <: _,_;
 | `hbargraph`、`vbargraph` | `[style:led]` 或 `[style:numerical]` | LED 或数值电平表 |
 | `nentry` | 可选 `[unit:Hz]` | 按步长调节，也可直接输入 |
 
-Android 从 1.4.0 起包含这些控件样式。从 Android 1.4.1 起，加载 AOT Piece 会自动应用已保存的 OSC 目标地址和端口。Interpreter 和 AOT 都能使用 Faust 完整参数路径及 DSP 中定义的短地址。双击 **Setting** 设置目标 IP、手机监听端口和目标端口。默认 UDP 输入为 5510，输出为 5511。若输入端口已被占用，AOT 会尝试后续端口，实际监听端口见 Android 日志。
+Android 从 1.4.0 起包含这些控件样式。Android 1.4.2 按 Piece 保存 OSC 和 MIDI 设置，并在下次加载 Piece 时应用。新安装默认关闭 OSC；升级用户保留原有 OSC 行为。MIDI 默认关闭，可独立于 OSC 使用。Interpreter 与已验证 AOT 均支持 OSC 和双向 MIDI 1.0 CC。Interpreter 和 AOT 都能使用 Faust 完整参数路径及 DSP 中定义的短地址。双击 **Setting** 设置目标 IP、手机监听端口和目标端口。默认 UDP 输入为 5510，输出为 5511。若输入端口已被占用，AOT 会尝试后续端口，实际监听端口见 Android 日志。可在设置中选择 Android MIDI 设备，以路由已映射的 CC 控件。
 
 `[osc:/gain]` 将发送端的 0–1 线性映射为 DSP 参数范围。例如 −60 到 0 dB 的控件收到 0.25 时取值 −45 dB，回传短地址时做反向映射。`[osc:/note 48 72]` 则允许直接发送 48、60 或 72 这些菜单实际值。请确保两台设备在可互通的网络上，并向手机的实际监听端口发送。
 
 [SHCUI 与 OSC 技术参考（英文）](https://github.com/RuolunWeng/SHCdyna/wiki/Manual_EN)
+
+iOS 1.5.2 扩展了 SHCUI，增加旋钮、菜单、单选、数值输入、LED 指示和数值电平表。iOS 仍使用 libfaust Interpreter 运行 Piece。
 
 ## 8. 常见问题处理
 
